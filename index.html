@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Creative Designer Portfolio - Showcasing stunning visual design and interactive experiences">
+    <title>Creative Designer Portfolio</title>
+    <style>
+        /* ===================================
+           DESIGN SYSTEM & COLOR PALETTE
+           =================================== */
+        :root {
+            /* Unique Color System - Cosmic Gradient Theme */
+            --cosmic-purple: #8B5CF6;
+            --cosmic-blue: #3B82F6;
+            --cosmic-cyan: #06B6D4;
+            --cosmic-pink: #EC4899;
+            --cosmic-orange: #F59E0B;
+
+            /* Neutral Colors */
+            --bg-dark: #0A0A0F;
+            --bg-card: #1A1A24;
+            --bg-card-hover: #25253A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A1A1AA;
+            --text-muted: #71717A;
+
+            /* Gradients */
+            --gradient-cosmic: linear-gradient(135deg, var(--cosmic-purple) 0%, var(--cosmic-pink) 50%, var(--cosmic-orange) 100%);
+            --gradient-hover: linear-gradient(135deg, var(--cosmic-blue) 0%, var(--cosmic-cyan) 100%);
+            --gradient-text: linear-gradient(90deg, var(--cosmic-purple), var(--cosmic-pink), var(--cosmic-orange));
+
+            /* Spacing Scale */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+            --space-3xl: 6rem;
+
+            /* Typography Scale */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
+            --text-6xl: 3.75rem;
+
+            /* Border Radius */
+            --radius-sm: 0.5rem;
+            --radius-md: 1rem;
+            --radius-lg: 1.5rem;
+            --radius-full: 9999px;
+
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* ===================================
+           RESET & BASE STYLES
+           =================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ===================================
+           CUSTOM CURSOR
+           =================================== */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient-cosmic);
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: screen;
+            transition: transform var(--transition-fast), opacity var(--transition-fast);
+            opacity: 0;
+        }
+
+        .cursor-follower {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--cosmic-purple);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.15s ease-out;
+            opacity: 0;
+        }
+
+        .cursor.active {
+            transform: scale(0.5);
+        }
+
+        .cursor-follower.active {
+            transform: scale(1.5);
+            border-color: var(--cosmic-pink);
+        }
+
+        /* ===================================
+           NAVIGATION
+           =================================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+            transition: transform var(--transition-base);
+        }
+
+        .nav.hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-md) var(--space-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            background: var(--gradient-text);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-xl);
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: var(--text-base);
+            font-weight: 500;
+            position: relative;
+            transition: color var(--transition-base);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-cosmic);
+            transition: width var(--transition-base);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: none;
+            padding: var(--space-xs);
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all var(--transition-base);
+        }
+
+        /* ===================================
+           HERO SECTION
+           =================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: var(--space-2xl) var(--space-lg);
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+            overflow: hidden;
+        }
+
+        .hero-gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--cosmic-purple);
+            top: -250px;
+            right: -250px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--cosmic-pink);
+            bottom: -200px;
+            left: -200px;
+            animation-delay: 5s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--cosmic-cyan);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-50px, 50px) scale(0.9); }
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: var(--text-6xl);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+        }
+
+        .hero-gradient-text {
+            background: var(--gradient-text);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientShift 3s infinite linear;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero-subtitle {
+            font-size: var(--text-xl);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-2xl);
+            opacity: 0;
+            animation: fadeInUp 1s 0.2s forwards;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: var(--space-md);
+            opacity: 0;
+            animation: fadeInUp 1s 0.4s forwards;
+        }
+
+        .btn {
+            padding: var(--space-md) var(--space-xl);
+            font-size: var(--text-base);
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            transition: all var(--transition-base);
+            cursor: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gradient-cosmic);
+            color: var(--text-primary);
+            border: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--cosmic-purple);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: var(--cosmic-pink);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===================================
+           SECTION STYLES
+           =================================== */
+        .section {
+            padding: var(--space-3xl) var(--space-lg);
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .section-title {
+            font-size: var(--text-4xl);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-cosmic);
+            border-radius: var(--radius-full);
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: var(--text-lg);
+            max-width: 600px;
+            margin: var(--space-lg) auto 0;
+        }
+
+        /* ===================================
+           ABOUT SECTION
+           =================================== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-cosmic);
+            z-index: -1;
+            border-radius: var(--radius-lg);
+        }
+
+        .about-image-wrapper img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            border-radius: var(--radius-lg);
+        }
+
+        .about-text h3 {
+            font-size: var(--text-3xl);
+            margin-bottom: var(--space-md);
+            background: var(--gradient-text);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-md);
+            font-size: var(--text-lg);
+            line-height: 1.8;
+        }
+
+        .about-skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .skill-item {
+            background: var(--bg-card);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all var(--transition-base);
+        }
+
+        .skill-item:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--cosmic-purple);
+            transform: translateY(-5px);
+        }
+
+        .skill-item h4 {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-xs);
+            color: var(--cosmic-purple);
+        }
+
+        .skill-item p {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ===================================
+           PROJECTS SECTION - MASONRY GRID
+           =================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-2xl);
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-base);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            cursor: none;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--cosmic-purple);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+        }
+
+        .project-image {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(10, 10, 15, 0.9) 100%);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+            display: flex;
+            align-items: flex-end;
+            padding: var(--space-lg);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-view-btn {
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--gradient-cosmic);
+            color: var(--text-primary);
+            border: none;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: none;
+            transition: all var(--transition-base);
+        }
+
+        .project-view-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: var(--space-lg);
+        }
+
+        .project-category {
+            font-size: var(--text-sm);
+            color: var(--cosmic-purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+        }
+
+        .project-title {
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-sm);
+            color: var(--text-primary);
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            font-size: var(--text-base);
+            line-height: 1.6;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            margin-top: var(--space-md);
+        }
+
+        .project-tag {
+            padding: var(--space-xs) var(--space-sm);
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            color: var(--cosmic-purple);
+        }
+
+        /* ===================================
+           LIGHTBOX
+           =================================== */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 9000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            animation: lightboxZoom 0.3s ease-out;
+        }
+
+        @keyframes lightboxZoom {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 2px solid var(--cosmic-purple);
+            border-radius: 50%;
+            color: var(--text-primary);
+            font-size: var(--text-xl);
+            cursor: none;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-close:hover {
+            background: var(--cosmic-purple);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 2px solid var(--cosmic-purple);
+            border-radius: 50%;
+            color: var(--text-primary);
+            font-size: var(--text-2xl);
+            cursor: none;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--cosmic-purple);
+        }
+
+        .lightbox-prev {
+            left: -70px;
+        }
+
+        .lightbox-next {
+            right: -70px;
+        }
+
+        .lightbox-caption {
+            margin-top: var(--space-md);
+            text-align: center;
+            color: var(--text-primary);
+            font-size: var(--text-lg);
+        }
+
+        /* ===================================
+           CONTACT SECTION
+           =================================== */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-intro {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .contact-intro h3 {
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-md);
+        }
+
+        .contact-intro p {
+            color: var(--text-secondary);
+            font-size: var(--text-lg);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            padding: var(--space-2xl);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: var(--space-md);
+            background: var(--bg-dark);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: var(--text-base);
+            transition: all var(--transition-base);
+            cursor: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--cosmic-purple);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: var(--space-md) var(--space-xl);
+            background: var(--gradient-cosmic);
+            color: var(--text-primary);
+            border: none;
+            border-radius: var(--radius-full);
+            font-size: var(--text-lg);
+            font-weight: 600;
+            cursor: none;
+            transition: all var(--transition-base);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+            margin-top: var(--space-2xl);
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: var(--space-lg);
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            transition: all var(--transition-base);
+        }
+
+        .contact-item:hover {
+            border-color: var(--cosmic-purple);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto var(--space-md);
+            background: var(--gradient-cosmic);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-xl);
+        }
+
+        .contact-item h4 {
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .contact-item p {
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+        }
+
+        .contact-item a {
+            color: var(--cosmic-purple);
+            text-decoration: none;
+            transition: color var(--transition-base);
+        }
+
+        .contact-item a:hover {
+            color: var(--cosmic-pink);
+        }
+
+        /* ===================================
+           FOOTER
+           =================================== */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid rgba(139, 92, 246, 0.1);
+            padding: var(--space-2xl) var(--space-lg);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cosmic-purple);
+            text-decoration: none;
+            font-size: var(--text-xl);
+            transition: all var(--transition-base);
+            cursor: none;
+        }
+
+        .social-link:hover {
+            background: var(--cosmic-purple);
+            color: var(--text-primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+        }
+
+        .footer-text span {
+            background: var(--gradient-text);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ===================================
+           SCROLL TO TOP BUTTON
+           =================================== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-cosmic);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: var(--text-xl);
+            cursor: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-base);
+            z-index: 100;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* ===================================
+           LOADING ANIMATION
+           =================================== */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-dark);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(139, 92, 246, 0.1);
+            border-top-color: var(--cosmic-purple);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto var(--space-md);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            font-size: var(--text-xl);
+            background: var(--gradient-text);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ===================================
+           RESPONSIVE DESIGN
+           =================================== */
+        @media (max-width: 1024px) {
+            :root {
+                --text-6xl: 2.5rem;
+                --text-5xl: 2rem;
+                --text-4xl: 1.875rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+            }
+
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --text-6xl: 2rem;
+                --space-3xl: 3rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(26, 26, 36, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: var(--space-lg);
+                gap: var(--space-md);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all var(--transition-base);
+                border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-skills {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .lightbox-nav {
+                display: none;
+            }
+        }
+
+        /* ===================================
+           ACCESSIBILITY
+           =================================== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Focus visible for keyboard navigation */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid var(--cosmic-purple);
+            outline-offset: 3px;
+        }
+
+        /* Reduced motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" role="status" aria-live="polite">
+        <div class="loader-content">
+            <div class="loader-spinner" aria-hidden="true"></div>
+            <p class="loader-text">Loading Portfolio...</p>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-follower" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo" aria-label="Home">Portfolio</a>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" role="list">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="hero-background" aria-hidden="true">
+            <div class="hero-gradient-orb orb-1"></div>
+            <div class="hero-gradient-orb orb-2"></div>
+            <div class="hero-gradient-orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 id="hero-title" class="hero-title">
+                Creative <span class="hero-gradient-text">Designer</span><br>
+                Building Digital Experiences
+            </h1>
+            <p class="hero-subtitle">
+                Transforming ideas into stunning visual designs with passion, precision, and innovative thinking
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section" aria-labelledby="about-title">
+        <div class="section-header">
+            <h2 id="about-title" class="section-title">About Me</h2>
+            <p class="section-subtitle">Passionate designer with a mission to create meaningful digital experiences</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <div class="about-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&h=1000&fit=crop" alt="Designer working on creative projects">
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>Hello! I'm a Creative Designer</h3>
+                <p>
+                    With over 8 years of experience in visual design, I specialize in creating unique digital experiences
+                    that blend aesthetics with functionality. My approach combines strategic thinking with creative execution
+                    to deliver designs that not only look beautiful but solve real problems.
+                </p>
+                <p>
+                    I believe that great design is invisible - it seamlessly guides users through their journey while
+                    creating emotional connections. Every project is an opportunity to push boundaries and explore new
+                    creative possibilities.
+                </p>
+                <div class="about-skills">
+                    <div class="skill-item">
+                        <h4>UI/UX Design</h4>
+                        <p>Creating intuitive interfaces that users love</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Brand Identity</h4>
+                        <p>Building memorable brand experiences</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Web Design</h4>
+                        <p>Responsive designs for modern web</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Motion Graphics</h4>
+                        <p>Bringing designs to life with animation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section-header">
+            <h2 id="projects-title" class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">A selection of recent work showcasing design innovation and creativity</p>
+        </div>
+        <div class="projects-grid" role="list">
+            <!-- Project 1 -->
+            <article class="project-card" role="listitem" data-category="Brand Identity">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop"
+                         alt="Modern brand identity design with geometric patterns"
+                         loading="lazy">
+                    <div class="project-overlay">
+                        <button class="project-view-btn" aria-label="View Cosmic Brand Identity project in lightbox">View Project</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Brand Identity</span>
+                    <h3 class="project-title">Cosmic Brand Identity</h3>
+                    <p class="project-description">
+                        A complete brand identity system for a tech startup, featuring a modern logo,
+                        vibrant color palette, and comprehensive brand guidelines.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Branding</span>
+                        <span class="project-tag">Logo Design</span>
+                        <span class="project-tag">Guidelines</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card" role="listitem" data-category="Web Design">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=600&fit=crop"
+                         alt="Modern e-commerce website interface design"
+                         loading="lazy">
+                    <div class="project-overlay">
+                        <button class="project-view-btn" aria-label="View E-Commerce Platform project in lightbox">View Project</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Web Design</span>
+                    <h3 class="project-title">E-Commerce Platform</h3>
+                    <p class="project-description">
+                        A seamless shopping experience with intuitive navigation, stunning product galleries,
+                        and a streamlined checkout process.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">UI Design</span>
+                        <span class="project-tag">Responsive</span>
+                        <span class="project-tag">UX</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card" role="listitem" data-category="Mobile App">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop"
+                         alt="Mobile fitness app interface with dark theme"
+                         loading="lazy">
+                    <div class="project-overlay">
+                        <button class="project-view-btn" aria-label="View Fitness Tracker App project in lightbox">View Project</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Mobile App</span>
+                    <h3 class="project-title">Fitness Tracker App</h3>
+                    <p class="project-description">
+                        An innovative mobile app that makes fitness tracking engaging and motivating with
+                        beautiful data visualizations and gamification.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Mobile UI</span>
+                        <span class="project-tag">iOS</span>
+                        <span class="project-tag">Android</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 4 -->
+            <article class="project-card" role="listitem" data-category="UI/UX">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=600&fit=crop"
+                         alt="Modern dashboard interface with data visualization"
+                         loading="lazy">
+                    <div class="project-overlay">
+                        <button class="project-view-btn" aria-label="View Analytics Dashboard project in lightbox">View Project</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">UI/UX</span>
+                    <h3 class="project-title">Analytics Dashboard</h3>
+                    <p class="project-description">
+                        A powerful analytics platform that transforms complex data into clear, actionable
+                        insights through thoughtful information architecture.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Dashboard</span>
+                        <span class="project-tag">Data Viz</span>
+                        <span class="project-tag">SaaS</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 5 -->
+            <article class="project-card" role="listitem" data-category="Web Design">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=800&h=600&fit=crop"
+                         alt="Creative portfolio website design"
+                         loading="lazy">
+                    <div class="project-overlay">
+                        <button class="project-view-btn" aria-label="View Creative Agency Website project in lightbox">View Project</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Web Design</span>
+                    <h3 class="project-title">Creative Agency Website</h3>
+                    <p class="project-description">
+                        A bold and dynamic website that showcases creative work through immersive storytelling
+                        and innovative interactions.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Web</span>
+                        <span class="project-tag">Animation</span>
+                        <span class="project-tag">Interactive</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 6 -->
+            <article class="project-card" role="listitem" data-category="Brand Identity">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&h=600&fit=crop"
+                         alt="Sustainable fashion brand identity materials"
+                         loading="lazy">
+                    <div class="project-overlay">
+                        <button class="project-view-btn" aria-label="View Sustainable Fashion Brand project in lightbox">View Project</button>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Brand Identity</span>
+                    <h3 class="project-title">Sustainable Fashion Brand</h3>
+                    <p class="project-description">
+                        A complete brand ecosystem for an eco-conscious fashion label, celebrating sustainability
+                        through minimalist design and earthy aesthetics.
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">Branding</span>
+                        <span class="project-tag">Packaging</span>
+                        <span class="project-tag">Print</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+        <div class="section-header">
+            <h2 id="contact-title" class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Have a project in mind? Let's create something amazing together</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-intro">
+                <h3>Let's Start a Conversation</h3>
+                <p>
+                    I'm always interested in hearing about new projects and opportunities.
+                    Whether you have a question or just want to say hi, feel free to reach out!
+                </p>
+            </div>
+            <form class="contact-form" aria-label="Contact form">
+                <div class="form-group">
+                    <label for="name" class="form-label">Your Name</label>
+                    <input type="text" id="name" name="name" class="form-input" required aria-required="true" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" required aria-required="true" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="subject" class="form-label">Subject</label>
+                    <input type="text" id="subject" name="subject" class="form-input" placeholder="Project Inquiry">
+                </div>
+                <div class="form-group">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" name="message" class="form-textarea" required aria-required="true" placeholder="Tell me about your project..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">Send Message</button>
+            </form>
+            <div class="contact-info" role="list">
+                <div class="contact-item" role="listitem">
+                    <div class="contact-icon" aria-hidden="true">📧</div>
+                    <h4>Email</h4>
+                    <p><a href="mailto:hello@designer.com">hello@designer.com</a></p>
+                </div>
+                <div class="contact-item" role="listitem">
+                    <div class="contact-icon" aria-hidden="true">📱</div>
+                    <h4>Phone</h4>
+                    <p><a href="tel:+1234567890">+1 (234) 567-890</a></p>
+                </div>
+                <div class="contact-item" role="listitem">
+                    <div class="contact-icon" aria-hidden="true">📍</div>
+                    <h4>Location</h4>
+                    <p>San Francisco, CA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-social" role="list">
+                <a href="#" class="social-link" aria-label="Follow on Twitter" role="listitem">𝕏</a>
+                <a href="#" class="social-link" aria-label="View on Dribbble" role="listitem">🎨</a>
+                <a href="#" class="social-link" aria-label="Connect on LinkedIn" role="listitem">💼</a>
+                <a href="#" class="social-link" aria-label="View on Behance" role="listitem">🎭</a>
+                <a href="#" class="social-link" aria-label="View on Instagram" role="listitem">📷</a>
+            </div>
+            <p class="footer-text">
+                &copy; 2025 <span>Creative Portfolio</span>. Crafted with passion and precision.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+    <!-- Lightbox -->
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
+            <button class="lightbox-nav lightbox-prev" aria-label="Previous image">‹</button>
+            <img src="" alt="" class="lightbox-image">
+            <button class="lightbox-nav lightbox-next" aria-label="Next image">›</button>
+            <p class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <script>
+        // ===================================
+        // CUSTOM CURSOR
+        // ===================================
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        let mouseX = 0;
+        let mouseY = 0;
+        let cursorX = 0;
+        let cursorY = 0;
+        let followerX = 0;
+        let followerY = 0;
+
+        // Update mouse position
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.opacity = '1';
+            cursorFollower.style.opacity = '0.5';
+        });
+
+        // Smooth cursor animation
+        function animateCursor() {
+            // Main cursor follows immediately
+            cursorX += (mouseX - cursorX) * 0.3;
+            cursorY += (mouseY - cursorY) * 0.3;
+            cursor.style.transform = `translate(${cursorX - 10}px, ${cursorY - 10}px)`;
+
+            // Follower has delay
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+            cursorFollower.style.transform = `translate(${followerX - 25}px, ${followerY - 25}px)`;
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hover effects on interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, .project-card');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.classList.add('active');
+                cursorFollower.classList.add('active');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.classList.remove('active');
+                cursorFollower.classList.remove('active');
+            });
+        });
+
+        // ===================================
+        // PAGE LOADER
+        // ===================================
+        window.addEventListener('load', () => {
+            const loader = document.querySelector('.page-loader');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 1000);
+        });
+
+        // ===================================
+        // NAVIGATION
+        // ===================================
+        const nav = document.querySelector('.nav');
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinkItems = document.querySelectorAll('.nav-link');
+        let lastScrollY = window.scrollY;
+
+        // Mobile menu toggle
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            const isExpanded = navToggle.classList.contains('active');
+            navToggle.setAttribute('aria-expanded', isExpanded);
+        });
+
+        // Close mobile menu when clicking a link
+        navLinkItems.forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Hide/show nav on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                nav.classList.add('hidden');
+            } else {
+                nav.classList.remove('hidden');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+
+        function setActiveNavLink() {
+            const scrollY = window.scrollY;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    navLinkItems.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', setActiveNavLink);
+
+        // ===================================
+        // SCROLL ANIMATIONS
+        // ===================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ===================================
+        // LIGHTBOX
+        // ===================================
+        const lightbox = document.querySelector('.lightbox');
+        const lightboxImage = lightbox.querySelector('.lightbox-image');
+        const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+        const lightboxClose = lightbox.querySelector('.lightbox-close');
+        const lightboxPrev = lightbox.querySelector('.lightbox-prev');
+        const lightboxNext = lightbox.querySelector('.lightbox-next');
+
+        let currentImageIndex = 0;
+        let projectImages = [];
+
+        // Collect all project images
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach((card, index) => {
+            const img = card.querySelector('.project-image img');
+            const title = card.querySelector('.project-title').textContent;
+            const category = card.querySelector('.project-category').textContent;
+
+            projectImages.push({
+                src: img.src,
+                alt: img.alt,
+                title: title,
+                category: category
+            });
+
+            // Open lightbox on view button click
+            const viewBtn = card.querySelector('.project-view-btn');
+            viewBtn.addEventListener('click', () => {
+                openLightbox(index);
+            });
+
+            // Also open on image click
+            img.addEventListener('click', () => {
+                openLightbox(index);
+            });
+        });
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightboxImage();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightboxImage() {
+            const image = projectImages[currentImageIndex];
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.alt;
+            lightboxCaption.textContent = `${image.category} - ${image.title}`;
+        }
+
+        function showNextImage() {
+            currentImageIndex = (currentImageIndex + 1) % projectImages.length;
+            updateLightboxImage();
+        }
+
+        function showPrevImage() {
+            currentImageIndex = (currentImageIndex - 1 + projectImages.length) % projectImages.length;
+            updateLightboxImage();
+        }
+
+        // Lightbox event listeners
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxNext.addEventListener('click', showNextImage);
+        lightboxPrev.addEventListener('click', showPrevImage);
+
+        // Close on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') showNextImage();
+            if (e.key === 'ArrowLeft') showPrevImage();
+        });
+
+        // ===================================
+        // SMOOTH SCROLLING
+        // ===================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===================================
+        // SCROLL TO TOP BUTTON
+        // ===================================
+        const scrollTopBtn = document.querySelector('.scroll-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ===================================
+        // CONTACT FORM
+        // ===================================
+        const contactForm = document.querySelector('.contact-form');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get form data
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData);
+
+            // Simulate form submission
+            console.log('Form submitted:', data);
+
+            // Show success message
+            alert('Thank you for your message! I will get back to you soon.');
+
+            // Reset form
+            contactForm.reset();
+        });
+
+        // ===================================
+        // PROJECT CARD ANIMATIONS
+        // ===================================
+        const projectCardsObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        projectCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+            projectCardsObserver.observe(card);
+        });
+
+        // ===================================
+        // PERFORMANCE OPTIMIZATION
+        // ===================================
+        // Lazy loading images (already using loading="lazy" attribute)
+
+        // Debounce scroll events
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Optimized scroll handler
+        const optimizedScrollHandler = debounce(() => {
+            setActiveNavLink();
+        }, 100);
+
+        window.addEventListener('scroll', optimizedScrollHandler);
+
+        // ===================================
+        // ACCESSIBILITY ENHANCEMENTS
+        // ===================================
+        // Trap focus in lightbox when open
+        const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+        lightbox.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+
+            const focusable = lightbox.querySelectorAll(focusableElements);
+            const firstFocusable = focusable[0];
+            const lastFocusable = focusable[focusable.length - 1];
+
+            if (e.key === 'Tab') {
+                if (e.shiftKey) {
+                    if (document.activeElement === firstFocusable) {
+                        e.preventDefault();
+                        lastFocusable.focus();
+                    }
+                } else {
+                    if (document.activeElement === lastFocusable) {
+                        e.preventDefault();
+                        firstFocusable.focus();
+                    }
+                }
+            }
+        });
+
+        // Announce page transitions to screen readers
+        function announcePageChange(message) {
+            const announcement = document.createElement('div');
+            announcement.setAttribute('role', 'status');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.className = 'sr-only';
+            announcement.textContent = message;
+            document.body.appendChild(announcement);
+
+            setTimeout(() => {
+                announcement.remove();
+            }, 1000);
+        }
+
+        // Announce when sections come into view
+        sections.forEach(section => {
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionName = entry.target.id.charAt(0).toUpperCase() + entry.target.id.slice(1);
+                        announcePageChange(`${sectionName} section is now visible`);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            sectionObserver.observe(section);
+        });
+
+        console.log('%c✨ Portfolio Loaded Successfully! ✨', 'color: #8B5CF6; font-size: 20px; font-weight: bold;');
+        console.log('%cDesigned with passion and precision', 'color: #EC4899; font-size: 14px;');
+    </script>
+</body>
+</html>
